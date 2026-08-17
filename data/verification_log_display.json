@@ -1,0 +1,110 @@
+[
+  {
+    "name": "Salesforce",
+    "verdict": "AGREE",
+    "claim": "free_self_serve / ready_with_workaround — classic Connected App creation disabled by default as of Spring '26; use External Client Apps instead.",
+    "what_you_found": "Confirmed on developer.salesforce.com: connected-app creation is restricted, External Client Apps are the recommended self-serve path, and free Developer Edition signup is real."
+  },
+  {
+    "name": "DealCloud",
+    "verdict": "AGREE",
+    "claim": "admin_approval_required / blocked — no self-serve path; an org admin must enable the API capability.",
+    "what_you_found": "api.docs.dealcloud.com confirms API access requires an admin-enabled capability, with no self-serve signup path anywhere on the site."
+  },
+  {
+    "name": "Gladly",
+    "verdict": "AGREE",
+    "claim": "contact_sales / blocked — no self-serve signup; sales-led demo required.",
+    "what_you_found": "Docs assume an existing instance with no signup flow — confirmed. Side note: one of the three cited evidence URLs (a pricing blog) turned out to be about an unrelated company and doesn't actually support the claim, even though the claim itself holds on the other sources."
+  },
+  {
+    "name": "Freshdesk",
+    "verdict": "AGREE",
+    "claim": "trial_self_serve / ready_with_workaround — official MCP is Enterprise-EAP-gated; community MCP is a viable workaround.",
+    "what_you_found": "Confirmed: Freshworks' own support article describes the MCP integration as an Enterprise-only Early Access Program, and the community MCP repo is real and works off a standard API key."
+  },
+  {
+    "name": "GitHub",
+    "verdict": "AGREE",
+    "claim": "free_self_serve / ready_today — control check, expected to hold.",
+    "what_you_found": "Confirmed on all three counts: free self-serve PATs, an official GitHub-maintained MCP server, documented self-serve rate limits with no sales gate."
+  },
+  {
+    "name": "WhatsApp Business (Cloud API)",
+    "verdict": "COULD_NOT_VERIFY",
+    "claim": "admin_approval_required / ready_with_workaround — production blocked until Meta Business Verification + real phone number.",
+    "what_you_found": "The cited URL is a test-mode quickstart that never mentions Business Verification — it only implies unverified accounts get rate-throttled, not flatly blocked. The claim is directionally well-established elsewhere but under-sourced by the specific citation given."
+  },
+  {
+    "name": "Pumble",
+    "verdict": "DISAGREE",
+    "claim": "paid_plan_required / ready_with_workaround — API gated behind a paid integrations addon.",
+    "what_you_found": "Pumble's own docs say the API is available on every plan including free (capped at 3 integrations, not gated behind a paid tier). Corrected to free_self_serve / ready_today."
+  },
+  {
+    "name": "Google Ads",
+    "verdict": "AGREE",
+    "claim": "admin_approval_required / ready_with_workaround — developer token needs Google's manual review for production access.",
+    "what_you_found": "Confirmed across three Google Ads API doc pages: Basic/Standard access levels require a review that can take days to weeks."
+  },
+  {
+    "name": "LinkedIn Ads",
+    "verdict": "AGREE",
+    "claim": "partner_gated / blocked — Advertising API access requires LinkedIn's manual, discretionary approval.",
+    "what_you_found": "Confirmed on learn.microsoft.com: approval is explicitly discretionary, and even meeting minimum requirements doesn't guarantee access."
+  },
+  {
+    "name": "Amazon Selling Partner API (SP-API)",
+    "verdict": "AGREE",
+    "claim": "admin_approval_required / ready_with_workaround — public apps acting for other sellers need Amazon's app-verification review.",
+    "what_you_found": "Confirmed: self-authorizing your own account is fast, but a public app needs the seller to explicitly authorize it, plus a separate review for restricted data."
+  },
+  {
+    "name": "fanbasis",
+    "verdict": "AGREE",
+    "claim": "unclear / blocked — fanbasis.com redirects to commas.com, which 403s automated fetches; no public docs found.",
+    "what_you_found": "Re-fetched fresh: identical redirect chain (fanbasis.com → commas.com → HTTP 403), docs.fanbasis.com dead-ends the same way. Matches exactly."
+  },
+  {
+    "name": "Ahrefs",
+    "verdict": "AGREE",
+    "claim": "paid_plan_required / ready_today — official MCP repo is archived; API access needs a paid plan.",
+    "what_you_found": "Confirmed: the GitHub repo is archived as of Feb 2026 pointing to a newer remote MCP, and the API's free allowance is limited test queries, not a real free tier."
+  },
+  {
+    "name": "Waterfall.io",
+    "verdict": "AGREE",
+    "claim": "unclear / ready_with_workaround — docs assume an API key exists, but the marketing site is sales-touched with no visible self-serve signup.",
+    "what_you_found": "Confirmed: the docs site has no onboarding info at all, and the marketing site has four separate 'Book a Call' CTAs and no visible self-serve path."
+  },
+  {
+    "name": "Snowflake",
+    "verdict": "DISAGREE",
+    "claim": "trial_self_serve / ready_with_workaround — auth requires key-pair JWT or OAuth2, no static API key option.",
+    "what_you_found": "Snowflake's own docs list a fourth auth method — Programmatic Access Tokens, a plain bearer token — that contradicts the 'no static key' framing. Verdict likely still holds (trial-only tier), but the stated reason was wrong and has been corrected."
+  },
+  {
+    "name": "Plaid",
+    "verdict": "AGREE",
+    "claim": "trial_self_serve / ready_with_workaround — sandbox is instant; Production access needs an approved request.",
+    "what_you_found": "Confirmed on plaid.com/docs: sandbox credentials are self-serve on signup, and the docs explicitly say Production access is requested via the Dashboard and requires approval."
+  },
+  {
+    "name": "PitchBook",
+    "verdict": "AGREE",
+    "claim": "contact_sales / blocked — no public API docs reachable; consistent with an enterprise-sales-only model.",
+    "what_you_found": "Every attempted URL, including the bare homepage, returned HTTP 403 on a second independent try. Caveat: a 403 on the homepage itself looks like generic bot-blocking rather than a page specifically saying 'enterprise only' — consistent with the claim, but not direct proof of the sales mechanism."
+  },
+  {
+    "name": "Consensus",
+    "verdict": "AGREE",
+    "claim": "paid_plan_required / blocked, low confidence — API docs sit behind an authenticated in-app portal.",
+    "what_you_found": "Confirmed the account-gated portal mechanism (generate credentials via Settings > Integrations, test calls in-app). Caveat: the fetched support pages describe an account-gated flow but don't explicitly say 'paid Enterprise account' — that specific tier detail is inferred, not directly confirmed."
+  },
+  {
+    "name": "Xero",
+    "verdict": "COULD_NOT_VERIFY",
+    "claim": "free_self_serve / ready_today, low confidence — pass-1 flagged its own inability to fetch developer.xero.com.",
+    "what_you_found": "A second, independent attempt to fetch developer.xero.com also timed out on every URL tried. This confirms the timeout was real, not an excuse — but it also means the underlying claim is still unverified by either pass, resting on general knowledge rather than a live-read page."
+  }
+]

@@ -1,0 +1,169 @@
+[
+  {
+    "name": "Slack",
+    "category": "Communications and Messaging",
+    "one_liner": "Team chat and collaboration platform with a mature app/bot developer platform (Web API, Events API, Block Kit).",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Any developer can sign in at api.slack.com/apps and create/install an app into a workspace they control instantly, generating bot (xoxb), user, and app-level (xapp) tokens with no approval; only listing an app publicly in the App Directory requires review.",
+    "api_surface": "REST-style Web API with hundreds of methods across messaging, channels, users, files, canvases; Events API and Socket Mode for real-time events; Block Kit for UI. Tiered per-method rate limits (Tier 1-4).",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://api.slack.com/apps",
+      "https://docs.slack.dev/quickstart",
+      "https://docs.slack.dev/authentication/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Twilio",
+    "category": "Communications and Messaging",
+    "one_liner": "Programmable cloud communications platform for SMS, voice, video, and WhatsApp messaging via REST APIs.",
+    "auth_methods": ["API Key", "Basic Auth"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Signup is instant and self-serve with a free trial account and trial credit; API keys (Main/Standard/Restricted) and Account SID/Auth Token are generated directly in the Console or REST API with no sales contact.",
+    "api_surface": "REST, organized per product (Messaging, Voice, Video, Verify, Lookup, etc.), each with its own sub-API but shared conventions; broad surface across dozens of communication products; specific rate-limit numbers were not stated on the fetched pages.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://www.twilio.com/docs/iam/api-keys",
+      "https://www.twilio.com/docs/usage/api"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Zoho Cliq",
+    "category": "Communications and Messaging",
+    "one_liner": "Business chat platform (part of Zoho suite) with a REST platform for bots, webhooks, and extensions.",
+    "auth_methods": ["OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Zoho Cliq's platform is exclusively OAuth2-based; a developer can register a client via the Zoho API Console and self-serve build integrations without a sales/approval step for their own org's use.",
+    "api_surface": "REST API (v2/v3) covering users/orgs/roles, messages/channels/chats/threads, bots, widgets, functions (Deluge scripting), reminders/scheduled messages, and file management, served across 9 global data centers; explicit rate limits were not documented on the fetched page.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://www.zoho.com/cliq/help/platform/rest-api.html"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Lark / Larksuite",
+    "category": "Communications and Messaging",
+    "one_liner": "Enterprise collaboration suite (chat, docs, calendar, approvals) with a broad scenario-based Open Platform API.",
+    "auth_methods": ["Other", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Creating a self-built app in the Open Platform console (getting app_id/app_secret and exchanging for tenant_access_token/user_access_token) is free and instant; only publishing an app to the public app store/marketplace for other tenants requires Lark's review.",
+    "api_surface": "REST APIs spanning IM/messaging, bots and message cards, calendar, docs, approvals, contacts, event subscriptions (webhooks), and mini-programs, with an API Explorer for testing; per-method rate limits and detailed scopes exist but were not retrievable from the fetched pages (site is client-side rendered and returned only page titles to the fetch tool).",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://open.larksuite.com/document/home/index",
+      "https://open.larksuite.com/document/home/introduction-to-scenario-based-api/overview"
+    ],
+    "confidence": "low"
+  },
+  {
+    "name": "Pumble",
+    "category": "Communications and Messaging",
+    "one_liner": "Free-tier-friendly team chat app (by CAKE.com) with a narrow API-key based REST integration for messaging actions.",
+    "auth_methods": ["API Key"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "API keys are self-generated from the Pumble workspace UI, but the capability is packaged as an 'API' integration addon rather than a free built-in feature, and there is no OAuth2 or third-party app/bot platform — just direct REST calls scoped to one workspace.",
+    "api_surface": "Small REST API covering sending messages/replies, reactions, listing channels/DMs/messages, and deleting messages, documented via Swagger; rate limit stated as up to 1000 requests/minute/user. No webhooks marketplace, no OAuth2, no multi-tenant app distribution.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "API access is gated behind Pumble's API/integrations addon (likely a paid tier) and the surface is limited to basic messaging CRUD — no OAuth2 or app platform for richer, distributable integrations.",
+    "evidence_urls": [
+      "https://pumble.com",
+      "https://pumble.com/help/integrations/automation-workflow-integrations/api-keys-integration/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Discord",
+    "category": "Communications and Messaging",
+    "one_liner": "Community chat platform with a mature developer platform for bots, apps, and OAuth2-based integrations.",
+    "auth_methods": ["Token", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Anyone can create an application and bot token free and instantly in the Developer Portal with no approval; note the distinction — bot tokens (Authorization: Bot) get broad access to bot API routes automatically, while OAuth2 access tokens are scope-restricted bearer tokens for acting on behalf of a human user, and a few sensitive scopes (e.g. rpc) are restricted to Discord-approved partners.",
+    "api_surface": "REST API plus a real-time Gateway (WebSocket) and Interactions (slash commands); scope-based OAuth2 permission model; global and per-route rate-limit buckets.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.discord.com/developers/intro",
+      "https://docs.discord.com/developers/topics/oauth2"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Telegram",
+    "category": "Communications and Messaging",
+    "one_liner": "Messaging platform with a simple free Bot API for automation and a full MTProto client API for building Telegram clients.",
+    "auth_methods": ["Token", "Other"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Bot API tokens are created instantly and free via @BotFather with zero approval; the full MTProto API additionally requires registering an app at my.telegram.org and completing phone-number-based user authorization (2FA/QR/passkey options exist) — heavier but still self-serve and free, no sales gate.",
+    "api_surface": "Bot API: HTTPS REST-like methods (`api.telegram.org/bot<token>/METHOD`) covering text, media, inline keyboards, polls, payments, Web Apps, webhooks; explicit numeric rate limits weren't stated on the fetched page. Full Telegram API (MTProto): binary protocol covering messaging, calls, groups/channels, stories, payments — far broader but requires deep protocol implementation.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://core.telegram.org/bots/api",
+      "https://core.telegram.org/api"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "WhatsApp Business (Cloud API)",
+    "category": "Communications and Messaging",
+    "one_liner": "Meta's Cloud API for sending/receiving WhatsApp Business messages, templates, and media.",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "admin_approval_required",
+    "self_serve_notes": "Test mode (temporary token, test number, sending to a handful of pre-approved recipients) is free and self-serve inside a Meta developer app, but production use requires Meta Business Verification of the business and registering a real phone number plus generating a permanent system-user access token — call this out explicitly as the production gate.",
+    "api_surface": "REST (Graph API-based) covering messages, message templates, media, group creation/management, and calling, plus inbound webhooks; the fetched page did not detail specific rate-limit tiers (known generally to scale with messaging tier, but unconfirmed here).",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Production sending is blocked until Meta Business Verification is completed and a real phone number is registered/migrated; only test-mode messaging to pre-approved numbers works without that.",
+    "evidence_urls": [
+      "https://developers.facebook.com/docs/whatsapp/cloud-api/get-started"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Aircall",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud call-center/VoIP platform with a REST API for calls, contacts, messaging, and conversation intelligence.",
+    "auth_methods": ["Basic Auth", "OAuth2"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "Single-tenant integrations use Basic Auth (api_id/api_token) self-generated from company settings, but that requires an existing paid Aircall subscription; building a distributable multi-customer integration instead requires OAuth2 client_id/client_secret obtained by submitting a form to Aircall for approval.",
+    "api_surface": "REST API across users/teams, calls (retrieval, transfer, recording), contacts, messaging/WhatsApp, Conversation Intelligence (transcripts, sentiment, summaries), analytics, webhooks, and an AI Voice Agent — 15+ resource categories; no explicit rate limit was stated on the fetched page.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Requires an active paid Aircall account for Basic Auth keys, or an Aircall-approved OAuth2 partner application for a distributable integration.",
+    "evidence_urls": [
+      "https://developers.aircall.io/api-references"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Vonage",
+    "category": "Communications and Messaging",
+    "one_liner": "Cloud communications APIs for SMS/Messages, Voice, Video, Verify, and Number Insight.",
+    "auth_methods": ["API Key", "Basic Auth", "JWT"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Signup through the Vonage Dashboard is instant with free trial credit, and API key/secret plus JWT credentials (with application_id, claims, and ACLs) can be self-generated immediately with no sales approval; secrets support safe rotation via dual active secrets.",
+    "api_surface": "REST APIs across SMS/Messages, Voice, Video, Number Insight, Verify, Conversation/Dispatch, and Account/Reporting; JWTs support granular ACL scoping by HTTP method and path. Specific rate-limit figures weren't stated on the fetched page.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.vonage.com/en/getting-started/concepts/authentication"
+    ],
+    "confidence": "medium"
+  }
+]

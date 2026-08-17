@@ -1,0 +1,42 @@
+[
+  {
+    "title": "Pumble — pass-1 got the gate wrong, not just imprecise.",
+    "body": "The first pass called Pumble's API paid_plan_required. Verification fetched the same integrations page and found the opposite: the API is available on every plan, including free, capped at 3 integrations rather than gated behind a tier. Corrected to free_self_serve / ready_today."
+  },
+  {
+    "title": "Snowflake — the blocker's reasoning didn't hold, even though the verdict roughly did.",
+    "body": "Pass-1 said Snowflake's API forces key-pair JWT or OAuth2 with no static-key option. Verification found a fourth auth method on the same page — Programmatic Access Tokens, a plain bearer token — that contradicts that framing. The ready_with_workaround verdict survives, but for the trial-only-tier reason, not the auth-complexity reason originally given."
+  },
+  {
+    "title": "Gladly — the verdict held, but one citation didn't.",
+    "body": "The sales-led-only claim is correct, but one of the three evidence URLs (a pricing blog) turned out to be about a different company's pricing page entirely — a citation that looked relevant and wasn't. Left in the table as AGREE because the substantive claim checks out on the other two sources, but flagged here because it shouldn't have been cited."
+  },
+  {
+    "title": "WhatsApp Business Cloud API — the cited page doesn't fully back the claim.",
+    "body": "The Business-Verification-blocks-production framing is well-established elsewhere, but the specific URL cited as evidence is a test-mode quickstart that never mentions verification — it only hints that unverified accounts get throttled, not blocked. Marked COULD_NOT_VERIFY rather than AGREE; treat the production-gating claim as directionally right but under-sourced."
+  },
+  {
+    "title": "fanbasis — genuinely defeated the agent, and that's the honest answer.",
+    "body": "fanbasis.com redirects to commas.com, which returns HTTP 403 to automated fetches; docs.fanbasis.com redirects back to the same dead end. No public developer docs exist to find. Verification re-fetched fresh and got the identical redirect chain. Marked blocked / unclear rather than guessing at an API surface that may not exist under either name."
+  },
+  {
+    "title": "Paygent Connect — could not confirm the product exists under that name.",
+    "body": "No site resolves for paygentconnect.com; the closest match (Paygent Inc., a Japanese payment gateway) has no public API docs, only a sales contact form. Reported as blocked / no public API docs found rather than inventing a plausible-sounding integration for a product that may not be what the assignment's hint intended."
+  },
+  {
+    "title": "Xero — the first pass answered without a working fetch, and said so itself.",
+    "body": "developer.xero.com timed out repeatedly for the research agent, which then answered from general knowledge instead of a live page and flagged confidence: low. That's the right call to disclose, not the right call to leave uncorrected — it's exactly the kind of answer that needed the verification pass before being trusted."
+  },
+  {
+    "title": "PitchBook — every attempted URL returned 403, including the verifier's own.",
+    "body": "pitchbook.com/api, /api-solutions, and /data all blocked automated fetches for both the research pass and the verification pass. Reasonable to conclude this is sales-gated given PitchBook's known model, but it's an inference from the outside, not a confirmed read of their own docs — the site simply would not let either pass in."
+  },
+  {
+    "title": "Consensus — docs sit behind an authenticated portal; low confidence is the honest label.",
+    "body": "The only public description of the API is a short blurb; the actual reference lives behind an in-app, likely paid-tier-gated explorer that neither pass could reach. Kept as blocked / low confidence rather than upgraded on a second look that couldn't get any further than the first."
+  },
+  {
+    "title": "Sherlock and Mermaid CLI aren't API-shaped at all.",
+    "body": "Both are open-source local CLI tools with no hosted service, account, or API key — 'self-serve' and 'rate limit' don't really apply. Included in the table with not_applicable / N/A markers rather than forced into the same schema as the other 98, because a CLI wrapped in a subprocess call is a structurally different integration than calling an endpoint."
+  }
+]

@@ -1,0 +1,175 @@
+[
+  {
+    "name": "DataForSEO",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A SEO/SERP data provider offering task-based REST APIs for search results, keywords, backlinks, on-page audits, and e-commerce/business data.",
+    "auth_methods": ["Basic Auth"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Anyone can create a free account and get an API login/password from the dashboard, then pay per API call (no admin approval or sales contact required).",
+    "api_surface": "Broad REST API (Task POST / Tasks Ready / Task GET / Live endpoint patterns) spanning SERP (Google/Bing/YouTube/Yahoo/Baidu/Naver/Seznam), keyword data, backlinks, domain analytics, on-page, e-commerce (Amazon/Google Shopping/app stores), and business/review data; documented per-endpoint rate limits via X-RateLimit-* response headers, with higher limits available on request.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.dataforseo.com/v3/auth/",
+      "https://docs.dataforseo.com/v3/",
+      "https://github.com/dataforseo/mcp-server-typescript"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "SE Ranking",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "An SEO platform (rank tracking, keyword research, backlink/domain analysis, site audits) exposed via a Data API and a Project API.",
+    "auth_methods": ["API Key", "Token"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "API access is self-generated from the dashboard with no admin approval step, but it only works with an active paid subscription (Essential/Pro/Business/Core/Growth/Enterprise) — there is no free tier.",
+    "api_surface": "REST APIs (Data API + Project API, one API key for both) covering keyword research, backlink analysis, domain analysis, SERP data, site audits, and project management; 160+ tools are also exposed through their MCP server; rate limits exist but exact numbers weren't in the pages fetched.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://seranking.com/api/how-to-get-api/",
+      "https://seranking.com/api/integrations/mcp/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Ahrefs",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "An SEO toolset (backlinks, keywords, rank tracking, site audit) with a REST API (v3) for programmatic access to its SEO data.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "Ahrefs opened API access to all paid plans (Lite/Standard/Advanced) in 2026 with a monthly API-unit allocation, but there is still no free-tier API access.",
+    "api_surface": "REST API v3 (v2 was fully discontinued Nov 2025) with Bearer-token API keys for direct use and OAuth2 Authorization Code + PKCE via the 'Ahrefs Connect' program for third-party integrations; access is metered by monthly API units per plan rather than a classic rate limit.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "Official ahrefs/ahrefs-mcp-server GitHub repo is marked as a public archive (no longer actively maintained), so an agent toolkit would likely need to build directly against the REST API v3 rather than relying on the official MCP; several community MCP alternatives exist as a workaround.",
+    "evidence_urls": [
+      "https://ahrefs.com/api/guide",
+      "https://docs.ahrefs.com/docs/ahrefs-connect/developers/oauth-guide",
+      "https://github.com/ahrefs/ahrefs-mcp-server"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "MrScraper",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A web-scraping SaaS offering pre-built and AI-driven scraper agents (general web, Google SERP, listings, maps, product pages) via API.",
+    "auth_methods": ["API Key", "Token"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Users sign up directly at app.mrscraper.com and can run a first scraper within minutes and generate an API token themselves; docs reference a 'Token Plan' implying usage-based/trial tiers rather than a permanent free plan.",
+    "api_surface": "REST API covering multiple scraper agents (General, Listing, Map, PDP Cache, Multi-Agent Flow, Google SERP sync scraper, AI-schema-based extraction), with export integrations (webhook, DB, Zapier, n8n) and SDKs (Python, Node.js, LangChain); no explicit rate-limit numbers were found in the fetched docs.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.mrscraper.com",
+      "https://docs.mrscraper.com/docs/api/seo/google/sync"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Apify",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A web-scraping/automation platform where AI agents and developers run thousands of pre-built 'Actors' (scrapers/crawlers) via API.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Free account signup with usage-based pricing and immediate API-token generation from the Console; no approval or sales contact needed to start calling the API.",
+    "api_surface": "Extensive REST API fronting thousands of Actors (scrapers/crawlers/automation tools) across social media, search engines, maps, e-commerce and general web; official MCP server documents a 30 requests/second per-user limit for MCP calls, and the general Actor/API platform has its own documented quotas.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.apify.com/integrations/mcp",
+      "https://github.com/apify/apify-mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Firecrawl",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A web-data API that turns web pages/sites into clean Markdown or structured JSON via scrape, crawl, map, and search endpoints.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Offers a keyless free tier (rate-limited) for scrape/search/parse plus self-serve signup at firecrawl.dev to create an API key for full access — no approval needed.",
+    "api_surface": "REST API with scrape, crawl, map, search, parse and agent endpoints; keyless tier is limited to daily quotas, and paid API-key/OAuth access reaches the 'full tool surface on your team's plan' per docs (specific numeric limits not itemized in the fetched page).",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.firecrawl.dev/mcp-server",
+      "https://github.com/firecrawl/firecrawl-mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Bright Data",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "Web-data infrastructure (proxies, Web Unlocker, Scraping Browser, SERP API, datasets) for large-scale public web collection.",
+    "auth_methods": ["API Key", "Other"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Self-serve account creation issues an API key immediately (with free credit / up to 5,000 free requests per month for Web Unlocker) before any paid commitment is needed.",
+    "api_surface": "REST API/MCP over Web Unlocker, Scraping Browser (proxy-style brd-customer-...:password auth for browser control), SERP API, and datasets; free tier capped at 5,000 requests/month for web search & scraping, after which paid zones or pay-as-you-go apply.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.brightdata.com/mcp-server/faqs",
+      "https://github.com/brightdata/brightdata-mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Sherlock",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "An open-source Python CLI (github.com/sherlock-project/sherlock) that checks whether a given username exists across 400+ websites/social networks.",
+    "auth_methods": ["N/A - CLI tool"],
+    "self_serve": "not_applicable",
+    "self_serve_notes": "It is a free, open-source local CLI (pip/pipx/Docker install) with no account, API key, or hosted service to sign up for — 'self-serve' as a SaaS concept doesn't apply.",
+    "api_surface": "No REST/GraphQL API exists — Sherlock is a command-line program that itself makes direct HTTP requests to 400+ third-party sites to check username existence and writes results to local text/CSV/XLSX/JSON files; there is nothing here to rate-limit at the product level (individual target sites may rate-limit Sherlock's requests).",
+    "mcp_status": "none_found",
+    "buildability_verdict": "blocked",
+    "blocker": "No hosted API to wrap — it is a CLI-only open-source tool; building an agent toolkit item would require self-hosting/executing the CLI as a subprocess (shell-exec wrapper) rather than calling a standard web API, which is a fundamentally different integration model than the other 9 apps.",
+    "evidence_urls": [
+      "https://github.com/sherlock-project/sherlock"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Waterfall.io",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A B2B data-enrichment platform (waterfall.io) that aggregates 30+ vendors behind one API for prospecting, contact/company enrichment, phone lookup, and email verification.",
+    "auth_methods": ["API Key"],
+    "self_serve": "unclear",
+    "self_serve_notes": "The API docs (docs.waterfall.io) state 'every user gets an API key after signup' and use a simple x-api-key header, but the marketing site (waterfall.io) is sales-led, repeatedly pushing 'Book a Call' with no visible self-serve signup/pricing page — the two sources conflict, so self-serve status could not be confirmed cleanly.",
+    "api_surface": "REST API spanning roughly 13 endpoints — Prospector, Contact Enrichment, Phone Enrichment, Company Enrichment, Email Verification, plus webhook signing, usage reporting, and API-key/sub-key administration, with async workflows and webhook callbacks; no rate-limit numbers appear in the primary docs (a secondary blog cited 'up to 1,000 requests/min' but this was not independently confirmed in official docs).",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Onboarding path is ambiguous/sales-touched (site pushes 'Book a Call' rather than an obvious self-serve signup button), so getting an initial API key may require a sales conversation even though the API itself is a simple API-key REST design once obtained.",
+    "evidence_urls": [
+      "https://docs.waterfall.io/v1/introduction",
+      "https://www.waterfall.io/"
+    ],
+    "confidence": "medium",
+    "ambiguity_note": "The name 'Waterfall.io' is potentially confusable with other 'Waterfall'-branded products (e.g., unrelated fintech/analytics tools also called Waterfall); the query 'waterfall.io company/contact data API' confirmed the correct target is the B2B GTM/contact-enrichment API at waterfall.io / docs.waterfall.io / api.waterfall.io, not a different product."
+  },
+  {
+    "name": "Clay",
+    "category": "Data, SEO and Scraping",
+    "one_liner": "A GTM/prospecting and data-enrichment platform (clay.com) that unifies 75+ enrichment tools and CRMs behind searches, enrichment 'Routines,' and an HTTP API.",
+    "auth_methods": ["API Key"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "Clay has a free plan and 14-day trial, but its HTTP API / developer platform access is explicitly gated to the Growth plan ($446/mo) or Enterprise — Free and Launch-tier users cannot use the API.",
+    "api_surface": "REST API (developers.clay.com) built around Searches (GTM database of companies/people), Routines (managed/custom enrichment functions and workflows), batch operations, webhooks, and Tables (Enterprise-only); docs explicitly reference handling 429 rate-limit responses, indicating documented rate limits exist, though exact numbers weren't retrieved.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "API/HTTP integration access requires upgrading to the $446/mo Growth plan or Enterprise tier — the free/entry-level plan cannot call the API at all, so buildability is gated behind a specific paid tier rather than being open to any signup.",
+    "evidence_urls": [
+      "https://developers.clay.com/",
+      "https://www.clay.com/pricing"
+    ],
+    "confidence": "medium",
+    "ambiguity_note": "'Clay' is a common product name (e.g., unrelated design tools or other startups also named Clay); the query 'clay.com CRM/prospecting API' confirmed the correct target is the GTM/sales-prospecting platform at clay.com with developer docs at developers.clay.com, not a different 'Clay' product."
+  }
+]

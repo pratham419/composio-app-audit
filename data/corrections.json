@@ -1,0 +1,20 @@
+{
+  "Pumble": {
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "CORRECTED by verification: Pumble's own docs state the API/integrations feature is available on every plan, including free (capped at 3 integrations on Free, more on paid tiers) — not gated behind a paid addon as the first pass claimed.",
+    "buildability_verdict": "ready_today",
+    "blocker": null
+  },
+  "Snowflake": {
+    "self_serve_notes": "CORRECTED by verification: Snowflake's REST API also supports Programmatic Access Tokens (PAT) — a plain bearer token, comparable to a static API key — alongside key-pair JWT, OAuth2, and Workload Identity Federation. The first pass's claim that only JWT/OAuth2 exist (implying higher integration friction) was wrong.",
+    "blocker": "No perpetual free tier — Snowflake's self-serve path is a time-limited trial, not a free-forever account. (Corrected: auth is not the friction point; a Programmatic Access Token is a simple bearer credential, same as a static API key.)"
+  },
+  "WhatsApp Business (Cloud API)": {
+    "confidence": "medium",
+    "self_serve_notes": "Test mode (temporary token, test number, pre-approved recipients) is free and self-serve inside a Meta developer app; production use is widely documented elsewhere as requiring Meta Business Verification, though verification of this specific point downgraded to medium confidence — the cited quickstart page itself only implies unverified accounts are rate-throttled, it doesn't spell out a hard block."
+  },
+  "Xero": {
+    "confidence": "low",
+    "self_serve_notes": "Two independent attempts (research pass and verification pass) both failed to fetch developer.xero.com (timeouts). The free_self_serve / ready_today answer rests on well-established general knowledge of Xero's developer program, not a live-read page in either pass — flagged low confidence rather than upgraded, since a third attempt would need to actually succeed to raise it."
+  }
+}
