@@ -5,9 +5,16 @@ gating, API surface, and MCP/agent-toolkit buildability for 100 apps across
 10 categories, using an agent pipeline (not by hand), then verifies the
 agent's own output against real docs and reports accuracy honestly.
 
-**Case study (start here):** `<ARTIFACT_URL>` — one HTML page, ~2 min read.
-It has the findings table, the patterns, the agent/pipeline explainer, and
-the verification results (pass-1 vs pass-2 accuracy) all in one place.
+**Case study (start here):** https://claude.ai/code/artifact/c58b92c2-9a37-40c0-9f13-32e8380c7ce1
+— one HTML page, ~2 min read. It has the findings table, the patterns, the
+agent/pipeline explainer, and the verification results (pass-1 vs pass-2
+accuracy) all in one place.
+
+**Note on the case study link:** it's a private Claude Artifact under my
+account — share it from the page's share menu (or ask me) if the reviewer
+needs a link that works without my account being involved. The full page
+source (with the same content) is also at `case_study/case_study.html` in
+this repo if that's easier to open directly.
 
 ## What's in this repo
 
