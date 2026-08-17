@@ -1,0 +1,167 @@
+[
+  {
+    "name": "Notion",
+    "category": "Productivity and Project Management",
+    "one_liner": "All-in-one workspace for notes, docs, wikis, and databases.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Internal integrations and personal access tokens can be created instantly in the developer portal with no approval gate; only public OAuth integrations require review before the auth URL activates.",
+    "api_surface": "REST API covering pages, databases/data sources, blocks, users, comments, search; no documented rate limit numbers found on the authorization page (Notion publishes limits elsewhere, ~3 req/s average).",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developers.notion.com/docs/authorization",
+      "https://developers.notion.com/docs/mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Airtable",
+    "category": "Productivity and Project Management",
+    "one_liner": "Spreadsheet-database hybrid for building lightweight apps and workflows.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Personal access tokens are self-generated at airtable.com/create/tokens with no approval needed; legacy API keys were fully deprecated Feb 2024 in favor of PATs/OAuth.",
+    "api_surface": "REST API over bases/tables/records with scope- and resource-gated PAT/OAuth tokens; no rate-limit figures surfaced on the auth page (Airtable's documented limit elsewhere is 5 req/s per base).",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://airtable.com/developers/web/api/authentication"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Linear",
+    "category": "Productivity and Project Management",
+    "one_liner": "Issue tracking and project management tool for software teams.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Personal API keys are self-generated instantly in workspace settings; OAuth app registration is also self-serve for developers.",
+    "api_surface": "GraphQL-only API (no REST) with pagination, filtering, webhooks; dedicated rate-limiting docs exist but specific thresholds weren't visible in the fetched excerpt.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://linear.app/developers",
+      "https://linear.app/docs/mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Jira (Atlassian)",
+    "category": "Productivity and Project Management",
+    "one_liner": "Issue and project tracking platform for agile software teams.",
+    "auth_methods": ["OAuth2", "API Key", "Basic Auth"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Developers self-register apps in the Atlassian developer console for OAuth 2.0 (3LO), and any user can self-generate an API token for basic auth — no partner gating for standard REST access.",
+    "api_surface": "REST API (v3) covering issues, projects, users, workflows; well-documented tiered rate limiting — 65,000 pts/hr global pool (up to 500,000 for per-tenant tiers), 100 req/s burst on GET/POST, 50 req/s on PUT/DELETE, plus per-issue write caps (20/2s, 100/30s); returns 429 with Retry-After.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.atlassian.com/cloud/jira/platform/oauth-2-3lo-apps/",
+      "https://developer.atlassian.com/cloud/jira/platform/rate-limiting/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Asana",
+    "category": "Productivity and Project Management",
+    "one_liner": "Work management platform for tasks, projects, and team coordination.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Personal access tokens are self-generated in the developer console with no admin gate; only the org-wide Service Account tier is admin/enterprise-restricted.",
+    "api_surface": "REST API over the Asana Work Graph (tasks, projects, portfolios, workspaces, custom fields); no rate-limit numbers found on the authentication page itself.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developers.asana.com/docs/authentication",
+      "https://developers.asana.com/docs/using-asanas-mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Monday.com",
+    "category": "Productivity and Project Management",
+    "one_liner": "Work OS for managing boards, workflows, and team projects.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Any user can self-generate a personal V2 API token from their Developer Center profile menu with no admin approval required; OAuth apps add scoped permissions for multi-user integrations.",
+    "api_surface": "GraphQL-only API over boards/items/columns/accounts, permissions mirror UI-level access; no rate-limit specifics found on the authentication page (monday documents complexity-based query limits elsewhere).",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.monday.com/api-reference/docs/authentication",
+      "https://github.com/mondaycom/mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "ClickUp",
+    "category": "Productivity and Project Management",
+    "one_liner": "Task and project management platform with docs, goals, and chat.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Personal API tokens (never-expiring, prefixed pk_) are self-generated under Settings > Apps; OAuth app creation is restricted to Workspace owners/admins but that's a normal admin role, not a partner gate.",
+    "api_surface": "REST API (v2) over tasks, lists, spaces, goals, docs; no rate-limit figures found on the authentication page.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.clickup.com/docs/authentication"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Coda (now Superhuman Docs)",
+    "category": "Productivity and Project Management",
+    "one_liner": "Doc-and-database hybrid workspace, rebranded to Superhuman Docs after acquisition.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "API is free to all users with self-generated bearer tokens; note the product/docs domain has moved to docs.superhuman.com following Coda's acquisition by Superhuman, so branding and URLs are mid-transition.",
+    "api_surface": "REST API (base https://coda.io/apis/v1, now documented under docs.superhuman.com) with published tiered rate limits: reads 100 req/6s, writes 10 req/6s, doc-content writes 5 req/10s, doc listing 4 req/6s, analytics 100 req/6s; returns 429 on excess.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Docs/branding are actively migrating from coda.io to Superhuman Docs post-acquisition; endpoint/domain stability should be re-verified before committing to long-term integration.",
+    "evidence_urls": [
+      "https://docs.superhuman.com/developers/apis/v1"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Smartsheet",
+    "category": "Productivity and Project Management",
+    "one_liner": "Spreadsheet-style work management and automation platform.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "API access tokens are self-generated from account settings and OAuth apps are self-registered via the developer registration tool; no sales/partner gate evident.",
+    "api_surface": "REST API with SDKs in C#, Java, Node.js, Python, and an official MCP server listed on the developer portal; specific rate-limit numbers were not visible in the fetched overview page.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developers.smartsheet.com/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Harvest",
+    "category": "Productivity and Project Management",
+    "one_liner": "Time tracking and invoicing tool for teams and freelancers.",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Personal access tokens are self-generated instantly from Harvest ID's Developers section; OAuth2 app registration (server-side or implicit grant) is also self-serve, no approval gate found.",
+    "api_surface": "REST API (v2) covering time entries, projects, invoices, users, with account-scoped access via harvest:all/forecast:all/all scopes; rate-limit details were not present in the fetched authentication page.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://help.getharvest.com/api-v2/authentication-api/authentication/authentication/"
+    ],
+    "confidence": "medium"
+  }
+]

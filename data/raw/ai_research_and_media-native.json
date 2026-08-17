@@ -1,0 +1,174 @@
+[
+  {
+    "name": "NotebookLM",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Google's AI research/notetaking tool that lets users upload sources and generate summaries, Q&A, and audio overviews grounded in those sources.",
+    "auth_methods": ["OAuth2"],
+    "self_serve": "not_applicable",
+    "self_serve_notes": "The consumer NotebookLM product has no public API at all; only the separately-branded 'Gemini Notebook Enterprise' offering has an API, and that requires Google Workspace/Cloud enterprise licensing plus IAM role grants, not self-serve signup.",
+    "api_surface": "No API for consumer NotebookLM. The Enterprise variant (Gemini Notebook Enterprise) exposes a REST API for notebook CRUD, source management, audio-overview generation, and queries, authenticated via Google Cloud OAuth2 bearer tokens (gcloud access tokens); no public rate-limit table found in the fetched page.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "blocked",
+    "blocker": "no public API for the consumer NotebookLM product — it is UI-only; the only API path is the enterprise-gated Gemini Notebook Enterprise product requiring Cloud licensing and IAM roles",
+    "evidence_urls": [
+      "https://docs.cloud.google.com/gemini/enterprise/notebooklm-enterprise/docs/api-notebooks",
+      "https://discuss.ai.google.dev/t/notebooklm-api/55950"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Otter.ai",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting notetaker/transcription tool that records, transcribes, and summarizes voice conversations.",
+    "auth_methods": ["OAuth2", "Other"],
+    "self_serve": "admin_approval_required",
+    "self_serve_notes": "Otter offers an official OAuth-authenticated MCP Server for meeting data, but it is positioned as an Otter for Enterprise feature and appears to need workspace/admin provisioning rather than open self-serve signup; no general public REST API documentation was found.",
+    "api_surface": "No standalone public REST API docs found; the primary programmatic surface is the official Otter MCP Server (tools for searching transcripts, analyzing meetings) reached via OAuth with granular per-meeting permission grants. No rate-limit info published.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "gated to Otter for Enterprise / requires enterprise setup; no plain self-serve REST API — only the MCP path, and its tool schema isn't fully published outside help-center articles",
+    "evidence_urls": [
+      "https://otter.ai/blog/otter-for-enterprise-connect-ai-to-ai-with-otters-mcp",
+      "https://help.otter.ai/hc/en-us/articles/35287607569687-Otter-MCP-Server"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Fathom",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting recorder that transcribes, summarizes, and extracts action items from video calls.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Fathom's Developer Hub lets a developer generate an API key and make a first call within minutes for internal integrations, with OAuth2 reserved for multi-tenant/marketplace apps.",
+    "api_surface": "REST API at api.fathom.ai/external/v1/ with TypeScript and Python SDKs, webhook support for meeting events, and endpoint documentation for meeting insights/transcripts/summaries; no explicit rate-limit figures found in the fetched overview page.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "none",
+    "evidence_urls": [
+      "https://developers.fathom.ai/",
+      "https://github.com/trevorwelch/fathom-video-mcp"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Consensus",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI-powered search engine that answers questions by synthesizing findings from published scientific research papers.",
+    "auth_methods": ["Other"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "Consensus documents an 'Open API' with credential generation via the Integrations panel in the webapp, but multiple sources indicate the interactive API docs/Swagger explorer requires a paid Enterprise account, and no pricing-tier or rate-limit detail could be confirmed via fetch (pages 403'd).",
+    "api_surface": "REST API described only at a high level (key/secret credential-based); no official SDKs published in any language; rate limits and full endpoint breadth not publicly documented (docs live behind an authenticated in-app explorer).",
+    "mcp_status": "none_found",
+    "buildability_verdict": "blocked",
+    "blocker": "API docs are gated behind a paid Enterprise account and an authenticated in-app portal — no publicly fetchable developer reference confirming self-serve access",
+    "evidence_urls": [
+      "https://consensus.app/home/api/",
+      "https://support.goconsensus.com/consensus-api-documents",
+      "https://hub.goconsensus.com/general-integration-setup-and-sso-66/how-to-access-consensus-api-documentation-95"
+    ],
+    "confidence": "low"
+  },
+  {
+    "name": "Reducto",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Document parsing/intelligence API that converts complex real-world files (PDFs, tables, scans) into structured, LLM-ready output.",
+    "auth_methods": ["API Key"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Reducto's site offers a 'Try for free' self-serve flow into its Studio/API, with quickstarts in Python, Node.js, Go, and REST, though the exact API-key header mechanics weren't confirmed from the fetched pages (they 403'd/lacked detail).",
+    "api_surface": "REST API with /parse and /parse_async endpoints (async batch jobs via queue_priority), an Agent Desk endpoint, plus official Python/Node/Go client libraries; 99.9%+ uptime SLA claimed but no explicit rate-limit numbers found publicly.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "exact auth header format and rate limits not confirmed from public pages (docs.reducto.ai overview page returned limited detail); recommend verifying directly during integration",
+    "evidence_urls": [
+      "https://llms.reducto.ai/document-parsing-api",
+      "https://reducto.ai/blog/document-api",
+      "https://docs.reducto.ai/overview"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Devin",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Cognition's autonomous AI software engineer that plans, codes, and manages coding sessions in its own sandboxed environment.",
+    "auth_methods": ["API Key", "Other"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Devin exposes both a REST API and an official MCP server, both authenticated via API keys generated from account settings (org-scoped 'cog_' service-user keys, enterprise keys needing an X-Org-Id header), reachable without a sales process for individual accounts.",
+    "api_surface": "Official MCP server at https://mcp.devin.ai/mcp exposing session management, playbooks, knowledge-base CRUD, and cron-based scheduling tools, plus repository/DeepWiki Q&A tools; a separate plain REST 'Devin API' also exists per docs.devin.ai. No public rate-limit figures found in the fetched page.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "none",
+    "evidence_urls": [
+      "https://docs.devin.ai/work-with-devin/devin-mcp",
+      "https://mcp.devin.ai/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "higgsfield",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Generative-media platform for AI image, video, audio, and 3D content creation (e.g., Soul Mode, text/image-to-video).",
+    "auth_methods": ["API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Higgsfield Cloud (cloud.higgsfield.ai) lets developers self-serve create server-side API key ID/secret credentials and call model endpoints directly, no sales gate found.",
+    "api_surface": "Single async REST endpoint pattern per model (e.g. /higgsfield-ai/soul/standard), auth via 'Authorization: Key {id}:{secret}' header, returns job IDs pollable or delivered via webhook, with official Python/TypeScript SDKs covering 100+ models; rate limits mentioned as existing but not detailed in the fetched page.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": "none",
+    "evidence_urls": [
+      "https://docs.higgsfield.ai/docs",
+      "https://apidog.com/blog/higgsfield-api/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Mermaid CLI",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Open-source command-line tool that renders Mermaid diagram definitions into SVG, PNG, or PDF files.",
+    "auth_methods": ["N/A - CLI tool"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "This is not a hosted API/service at all — it's an MIT-licensed local CLI (npm package @mermaid-js/mermaid-cli) with no account, login, or API key of any kind; anyone can install and run it immediately.",
+    "api_surface": "No REST/GraphQL surface. It's a local Node.js CLI (`mmdc`) and Node API (`import { run } from '@mermaid-js/mermaid-cli'`) installable via npm/Docker/npx; no network calls, no rate limiting since there's no hosted service. (Distinct hosted alternative: mermaid.ink offers an actual HTTP image-rendering API, but that is a separate open-source project, not mermaid-cli itself.)",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": "none — note this is a local CLI tool, not a hosted API, so 'buildability' here means shelling out to a binary rather than calling an authenticated endpoint",
+    "evidence_urls": [
+      "https://github.com/mermaid-js/mermaid-cli",
+      "https://github.com/jihchi/mermaid.ink"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "YouTube Transcript (TranscriptAPI)",
+    "category": "AI, Research and Media-native",
+    "one_liner": "Third-party service that extracts YouTube video transcripts, search, channel, and playlist data via a REST API and MCP.",
+    "auth_methods": ["API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "TranscriptAPI.com offers immediate self-serve signup with 100 free credits and Bearer-token API key auth; this is explicitly an unofficial third-party service, not part of YouTube's own Data API (which has no native transcript endpoint).",
+    "api_surface": "REST API (Bearer-token authenticated) covering transcript extraction, video search, channel browsing, and playlists, plus an MCP integration for Claude/ChatGPT; specific rate-limit numbers not confirmed from the fetched getting-started page, but the service is credit-based.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "not an official YouTube API — depends on a third-party unofficial service scraping/deriving transcripts, which carries ToS and reliability risk versus a first-party Google endpoint",
+    "evidence_urls": [
+      "https://transcriptapi.com/docs/getting-started/",
+      "https://transcriptapi.com/docs/api/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Grain",
+    "category": "AI, Research and Media-native",
+    "one_liner": "AI meeting recorder/note-taker that captures video calls and turns them into shareable clips, transcripts, and notes.",
+    "auth_methods": ["OAuth2", "Token", "API Key"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Grain lets individual users self-generate a Personal Access Token directly from workspace settings (grain.com/app/settings/integrations); Workspace Access Tokens need admin rights, and OAuth2 w/ PKCE is available for third-party apps, so basic individual self-serve access exists.",
+    "api_surface": "REST-only API (no GraphQL, despite one search snippet mentioning GraphQL — the official docs describe REST) at api.grain.com covering recordings, webhooks/hooks, users/teams, and meeting types; rate limit is a documented 300 requests/minute with 429 responses and remaining-quota headers; requires Authorization: Bearer + a Public-Api-Version header.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": "none",
+    "evidence_urls": [
+      "https://developers.grain.com/",
+      "https://support.grain.com/en/articles/15507288-grain-api"
+    ],
+    "confidence": "medium"
+  }
+]

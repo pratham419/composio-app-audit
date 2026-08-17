@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Zendesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Zendesk is a customer service/helpdesk platform for managing support tickets, live chat, and help center content.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "A 14-day free trial account can self-generate an API token today (Basic Auth is primary; OAuth2 required for multi-account apps), but the admin must first enable 'Allow API token access' in Admin Center, and Zendesk is deprecating API tokens entirely by April 2027.",
+    "api_surface": "Broad REST API (Ticketing, Users, Organizations, Help Center, Custom Objects, Views/Triggers, Search, incremental exports) with an OpenAPI spec and Postman collection; tiered per-minute rate limits by plan (Team 200/min up to Enterprise Plus 2,500/min) plus endpoint-specific sub-limits, 429s with Retry-After/X-Rate-Limit headers.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://developer.zendesk.com/api-reference/introduction/rate-limits/",
+      "https://developer.zendesk.com/api-reference/ticketing/introduction/",
+      "https://developer.zendesk.com/documentation/api-basics/getting-started/getting-a-trial-or-sponsored-account-for-development/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Intercom",
+    "category": "Support and Helpdesk",
+    "one_liner": "Intercom is a customer messaging and support platform combining live chat, helpdesk ticketing, and the Fin AI agent.",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "No permanent free tier, but a 14-day cardless trial grants full API access (OAuth2 for public apps, static Access Token for private single-workspace apps) with no sales contact required.",
+    "api_surface": "REST API covering Conversations, Contacts, Companies, Tickets, and Articles; rate limits of 10,000 calls/min per app and 25,000/min per workspace in rolling 10-second windows, 429s return X-RateLimit-* headers, higher limits requestable via support.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://developers.intercom.com/docs/references/rest-api/errors/rate-limiting",
+      "https://www.pulsemcp.com/servers/intercom",
+      "https://developers.intercom.com/docs"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Freshdesk",
+    "category": "Support and Helpdesk",
+    "one_liner": "Freshdesk is Freshworks' cloud helpdesk for ticketing, agent workflows, and customer support automation.",
+    "auth_methods": ["API Key", "Basic Auth"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "A signup trial account can generate its own API key from Profile Settings and call the v2 REST API immediately (Basic Auth only, no OAuth2), capped at 50 requests/minute on trial/lower plans.",
+    "api_surface": "Mature REST API v2 covering Tickets, Contacts, Agents, Companies, Groups, Conversations, Solutions/Discussions, Custom Objects, Automations, and Omnichannel; per-account rate limiting with X-Ratelimit-Total/Remaining/Used headers, 429 on breach.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "The official Freshworks MCP server is EAP-gated to Enterprise-plan customers via manual TAM/support request (GA for Growth/Pro targeted Sept 2026); the underlying REST API is self-serve, and the community MCP (github.com/effytech/freshdesk_mcp) is a viable workaround today.",
+    "evidence_urls": [
+      "https://developers.freshdesk.com/api/",
+      "https://support.freshdesk.com/support/solutions/articles/50000012670-model-context-protocol-mcp-integration-in-freshdesk-eap-",
+      "https://github.com/effytech/freshdesk_mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Front",
+    "category": "Support and Helpdesk",
+    "one_liner": "Front is a customer communication/helpdesk platform that unifies email, chat, and social channels into shared team inboxes with collaboration and automation tooling.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "A developer can self-generate a Bearer API token immediately in account settings, and Front's 14-day no-credit-card trial (Professional tier) includes API access, though production quotas require a paid plan.",
+    "api_surface": "REST/JSON API (api2.frontapp.com) covering conversations, contacts, comments, events, channels, search, and file uploads; documented per-plan rate limits (50/100/200 rpm Starter/Professional/Enterprise, 120 rpm OAuth partner lane), burst allowance, x-ratelimit-* headers and 429/retry-after handling.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://dev.frontapp.com/docs/authentication",
+      "https://dev.frontapp.com/docs/rate-limiting",
+      "https://help.front.com/en/articles/4883136"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Pylon",
+    "category": "Support and Helpdesk",
+    "one_liner": "Pylon (usepylon.com) is a B2B customer support/ops platform unifying shared Slack, Teams, email, and chat into a single ticketing system with knowledge base and AI agents.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "API access is explicitly excluded from the entry Starter plan and gated to the Professional plan ($89/seat/mo annual), and only an org Admin can mint the API token even on a paid account.",
+    "api_surface": "Documented REST API (api.usepylon.com) covering accounts, contacts, issues, teams, and knowledge base; no explicit published rate-limit numbers found in the fetched docs.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "API access requires the paid Professional tier or higher plus admin-issued token — a developer cannot get credentials on the free/entry tier alone.",
+    "evidence_urls": [
+      "https://docs.usepylon.com/pylon-docs/developer/api/authentication",
+      "https://www.usepylon.com/integrations/mcp",
+      "https://docs.usepylon.com/pylon-docs/integrations/pylon-mcp"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "LiveAgent",
+    "category": "Support and Helpdesk",
+    "one_liner": "LiveAgent is a help desk / live chat platform combining ticketing, live chat, call center, and multichannel support in one app.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Any account admin can self-generate an APIv3 key immediately from Configuration > System > API, and LiveAgent offers a 14-day free trial (plans from $19/mo) with no documented approval gate on key creation.",
+    "api_surface": "REST API (APIv3 current, APIv1 legacy) documented per-account, plus a separate JavaScript API for chat widget events; published rate limit of 180 requests/minute per API key on cloud accounts.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://support.liveagent.com/217359-Request-rate-limits",
+      "https://support.liveagent.com/741982-API-key",
+      "https://github.com/QualityUnit/liveagent-mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Plain",
+    "category": "Support and Helpdesk",
+    "one_liner": "Plain is an API-first B2B customer support platform (shared inbox + AI agent) built around a GraphQL API rather than a traditional ticketing UI.",
+    "auth_methods": ["API Key", "Other"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "A developer can sign up for a 7-day free trial with no credit card, create a Machine User, and generate a scoped API key immediately, but continued use requires converting to a paid seat (from $35/seat/mo).",
+    "api_surface": "GraphQL-only API (same one Plain uses internally) with a browser-based API Explorer and open-source TypeScript SDK; fine-grained role-based permissions per key via Machine Users plus optional mTLS; no published rate-limit numbers found.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://www.plain.com/docs/graphql/authentication",
+      "https://www.plain.com/pricing",
+      "https://help.plain.com/article/mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Help Scout",
+    "category": "Support and Helpdesk",
+    "one_liner": "Help Scout is a helpdesk/shared-inbox platform for customer support teams, offering a Mailbox (Inbox) REST API and a separate Docs API for knowledge base content.",
+    "auth_methods": ["OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "A developer can register on Help Scout's Free plan (or a 15-day no-credit-card trial of Standard/Plus) and self-create an OAuth2 app under My Apps to get Authorization Code or Client Credentials tokens with no sales contact.",
+    "api_surface": "REST Mailbox/Inbox API 2.0 (HTTPS-only, OAuth2, tokens expire in 2 days) plus a separate Docs API; explicit plan-tiered rate limits (~200/min Standard, 400/min Plus, 800/min Pro), write requests count double, 429s carry X-RateLimit-* headers.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://developer.helpscout.com/mailbox-api/overview/authentication/",
+      "https://developer.helpscout.com/mailbox-api/overview/rate-limiting/",
+      "https://articles.helpscout.com/blog/introducing-help-scout-mcp/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Gorgias",
+    "category": "Support and Helpdesk",
+    "one_liner": "Gorgias is an e-commerce-focused helpdesk platform that unifies customer support channels (email, chat, social, voice) with automation and AI agents.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Gorgias offers a 7-day free trial with no credit card, and any account (including trial) can generate an API key instantly in Settings > REST API (Basic Auth); OAuth2 is only needed for public marketplace apps requiring partner approval.",
+    "api_surface": "Standard REST API (JSON over HTTPS) covering tickets, customers, tags, teams, rules, and integrations; leaky-bucket rate limits of 40 req/20s (API key) or 80 req/20s (OAuth2 apps), 429 on breach.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": "",
+    "evidence_urls": [
+      "https://developers.gorgias.com/docs/access-tokens-api-keys",
+      "https://docs.gorgias.com/en-US/connect-your-ai-assistant-to-the-gorgias-mcp-6310546",
+      "https://developers.gorgias.com/reference/limitations"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Gladly",
+    "category": "Support and Helpdesk",
+    "one_liner": "Gladly is an enterprise customer-service platform built around a single lifelong customer conversation timeline spanning phone, email, chat, and social channels.",
+    "auth_methods": ["Basic Auth", "Token"],
+    "self_serve": "contact_sales",
+    "self_serve_notes": "Gladly has no self-serve signup or free trial — access is sales-led (demo, ~10-seat minimum, ~$180-210/agent/mo annually per third-party pricing writeups) — so despite the API auth itself being simple token-based Basic Auth via an 'API User' Agent, a developer cannot obtain credentials without first becoming a paying customer.",
+    "api_surface": "REST API (JSON over HTTPS) at {org}.gladly.com/api/v1/ covering Agents, Customers, Conversations, Communications, Answers, Tasks, Teams, Inboxes, Topics, Webhooks, Business Hours; docs reference separate Default and Reporting API rate-limit tiers but exact numeric thresholds were not retrievable.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "blocked",
+    "blocker": "No self-serve way to obtain a Gladly account or API credentials — access requires becoming a paying customer via a sales-led demo, independent of the API's technical auth being simple.",
+    "evidence_urls": [
+      "https://help.gladly.com/developer-tutorials/docs/authentication",
+      "https://developer.gladly.com/rest/",
+      "https://hiverhq.com/blog/gladly-pricing"
+    ],
+    "confidence": "medium"
+  }
+]

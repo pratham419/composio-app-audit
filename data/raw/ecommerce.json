@@ -1,0 +1,167 @@
+[
+  {
+    "name": "Shopify",
+    "category": "Ecommerce",
+    "one_liner": "Hosted ecommerce platform with a mature Admin API for managing products, orders, customers, inventory, and fulfillment.",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Any developer can create a free Shopify Partner account and a dev store instantly, then build custom or public apps using OAuth 2.0 (authorization code grant, token exchange, or admin-generated tokens for custom apps) with no gatekeeping for building/testing.",
+    "api_surface": "REST Admin API (declared legacy as of Oct 1 2024) plus GraphQL Admin API (mandatory for all new public apps from Apr 1 2025); very broad coverage of orders, products, inventory, customers, fulfillment, discounts, etc. Rate limit: 40 requests/min per app per store (leaky bucket, 2 req/sec refill; Shopify Plus gets 10x), 429 + Retry-After on excess.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://shopify.dev/docs/apps/build/authentication-authorization",
+      "https://shopify.dev/docs/api/admin-rest"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "WooCommerce",
+    "category": "Ecommerce",
+    "one_liner": "Open-source WordPress plugin turning a self-hosted WordPress site into an online store.",
+    "auth_methods": ["API Key", "Basic Auth"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "There is no hosted OAuth consent screen — each store owner manually generates a Consumer Key/Secret pair in their own wp-admin (WooCommerce > Settings > Advanced > REST API), so it's free and self-serve per-site but requires the merchant's direct admin action rather than a centralized app-install flow.",
+    "api_surface": "REST API (v3) covering products, orders, customers, coupons, reports, etc.; legacy REST API was removed from core and now requires a separate plugin. No documented platform-wide rate limiting since it's self-hosted (limits depend on the merchant's own server/host).",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "No hosted/multi-tenant OAuth flow — an agent toolkit must walk each merchant through manually generating and pasting Consumer Key/Secret from their own WordPress admin, per store, since WooCommerce is self-hosted rather than a SaaS with a central developer platform.",
+    "evidence_urls": [
+      "https://woocommerce.com/document/woocommerce-rest-api/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "BigCommerce",
+    "category": "Ecommerce",
+    "one_liner": "Hosted SaaS ecommerce platform with both store-level API tokens and an app/OAuth developer platform.",
+    "auth_methods": ["OAuth2", "API Key", "Token"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Merchants can self-serve create store-level API accounts (with an immediately usable access token) directly in their control panel under Settings > Store-level API accounts with no approval; app-level OAuth credentials for distributable apps go through the Developer Portal and require merchant authorization at install time (public marketplace listing adds a review step, but building/testing is self-serve).",
+    "api_surface": "REST Admin API plus a GraphQL Storefront API; broad coverage (catalog, orders, customers, carts, checkout, webhooks). Rate limiting differs for OAuth vs legacy Basic Auth connections per BigCommerce's separate Rate Limits doc (exact numbers not retrieved in this pass).",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.bigcommerce.com/docs/rest-authentication",
+      "https://docs.bigcommerce.com/docs/start/authentication/api-accounts"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Salesforce Commerce Cloud (B2C Commerce)",
+    "category": "Ecommerce",
+    "one_liner": "Enterprise SaaS ecommerce platform (B2C Commerce) with OAuth2/JWT-secured Admin and Shopper (SLAS) APIs.",
+    "auth_methods": ["OAuth2", "JWT"],
+    "self_serve": "contact_sales",
+    "self_serve_notes": "Both the Admin API (via an API client created in Account Manager) and the Shopper API (via a SLAS client) assume you already have a provisioned, contracted B2C Commerce org and an Account Manager login — there is no free/anonymous signup path, making this an enterprise-sales-gated platform rather than a self-serve developer platform.",
+    "api_surface": "OAuth 2.1-scoped Admin APIs and Shopper APIs (via SLAS), covering catalog, orders, customers, promotions, etc.; JWT bearer tokens on every request. Breadth appears substantial but access itself is the gate, not the API surface.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "blocked",
+    "blocker": "No self-serve trial or sandbox account is documented — obtaining any credentials requires an existing, contracted B2C Commerce org plus an Account Manager identity, which in practice means a sales/enterprise-onboarding process before any API call can be made.",
+    "evidence_urls": [
+      "https://developer.salesforce.com/docs/commerce/b2c-commerce/guide/authorization.html"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Magento (Adobe Commerce)",
+    "category": "Ecommerce",
+    "one_liner": "Open-source (Magento) / paid cloud (Adobe Commerce) ecommerce platform with a REST/GraphQL API framework shared across deployment models.",
+    "auth_methods": ["OAuth2", "Token", "Other"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Magento Open Source is free and self-hosted, with integration/admin tokens self-generated in the admin panel (OAuth 1.0a for third-party integrations, bearer tokens for admin/customer/mobile use); Adobe Commerce as a Cloud Service instead requires Adobe IMS auth tied to a paid Adobe Commerce contract.",
+    "api_surface": "Shared REST API framework across Adobe Commerce Cloud, Adobe Commerce on-premises, and Magento Open Source, covering catalog, orders, customers, CMS, and third-party CRM/ERP integration use cases; Adobe Commerce as a Cloud Service exposes a smaller endpoint subset (e.g., missing on-prem customer/guest endpoints) with GraphQL filling some gaps.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.adobe.com/commerce/webapi/rest/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Squarespace",
+    "category": "Ecommerce",
+    "one_liner": "Website builder with an add-on Commerce suite exposing REST APIs for orders, products, inventory, and analytics.",
+    "auth_methods": ["OAuth2", "API Key"],
+    "self_serve": "paid_plan_required",
+    "self_serve_notes": "The Commerce APIs (Orders, Products, Inventory, Transactions, Discounts, Analytics, Webhooks, Contacts) sit behind a paid Squarespace Commerce plan on the target site, and the docs reference upcoming 'self-service OAuth credential management' implying current OAuth app setup is not yet fully self-serve/GA.",
+    "api_surface": "REST-principled HTTPS APIs across eight Commerce API areas (Analytics, Contacts, Discounts, Inventory, Orders, Products, Transactions, Webhook Subscriptions); breadth looks solid for a site-builder ecommerce add-on but is scoped to commerce operations rather than a full platform API.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Requires a paid Commerce plan on the merchant's Squarespace site, and self-service OAuth credential management is described as an upcoming (not yet fully available) capability, so multi-tenant OAuth app distribution may currently need manual/developer-portal steps.",
+    "evidence_urls": [
+      "https://developers.squarespace.com/commerce-apis/overview"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Ecwid (by Lightspeed)",
+    "category": "Ecommerce",
+    "one_liner": "SaaS ecommerce platform ('add a store to any site') with an OAuth2-secured REST API and app marketplace.",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Ecwid has a free store tier and a self-serve developer flow ('Get access to API with an app', app submission via 'Submit your app idea') for building OAuth2 apps against the REST API without needing prior sales contact.",
+    "api_surface": "REST API with OAuth2 token-based auth covering storefront/catalog, orders, customers, payments, and shipping; also a JavaScript Storefront API for cart/checkout/customer events and webhooks for automation — breadth is solid for a mid-market SaaS store platform.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://api-docs.ecwid.com/reference/authentication",
+      "https://docs.ecwid.com/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Gumroad",
+    "category": "Ecommerce",
+    "one_liner": "Creator-focused platform for selling digital products, with an OAuth2 API for products, sales, subscribers, and licenses.",
+    "auth_methods": ["OAuth2", "Token"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Gumroad accounts are free to create, and developers self-register OAuth applications from account settings to get client credentials and access tokens with no approval gate for basic use.",
+    "api_surface": "REST-style API covering products, sales, subscribers, offer codes, licenses, and resource subscriptions (webhooks); a small/simple surface relative to full commerce platforms, scoped to Gumroad's own creator-commerce model.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://gumroad.com/api"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Amazon Selling Partner API (SP-API)",
+    "category": "Ecommerce",
+    "one_liner": "Amazon's API suite for sellers/vendors to manage orders, inventory, listings, and reports on Amazon marketplaces.",
+    "auth_methods": ["OAuth2", "Other"],
+    "self_serve": "admin_approval_required",
+    "self_serve_notes": "Registering an app is a self-serve form in Seller Central/the Solution Provider Portal (choose Seller/Vendor APIs, add app client), but the registering user must be a 'primary account user,' and the docs flag authorization limits/restrictions — plus any public (multi-seller) app additionally needs Amazon's app-approval and data-access-grant review before it can call restricted operations for third-party sellers.",
+    "api_surface": "Broad set of APIs (Orders, Listings, Reports, Feeds, FBA Inventory, Finances, Notifications, etc.) authenticated via Login with Amazon (LWA) OAuth2 tokens exchanged for AWS-signed calls; rate limits are per-operation token-bucket limits documented per API.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Self-authorizing your own seller/vendor account is fast, but a public app that acts on behalf of other sellers requires Amazon's developer/app verification and restricted-data-access approval process, plus adherence to authorization-limit rules — a real gate for a general-purpose agent toolkit.",
+    "evidence_urls": [
+      "https://developer-docs.amazon.com/sp-api/docs/registering-your-application"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "fanbasis",
+    "category": "Ecommerce",
+    "one_liner": "fanbasis.com — could not confirm current product identity; no public developer API documentation was found.",
+    "auth_methods": [],
+    "self_serve": "unclear",
+    "self_serve_notes": "No public API, developer portal, or auth documentation could be located, so self-serve status cannot be determined.",
+    "api_surface": "Unknown — no API reference discovered.",
+    "mcp_status": "none_found",
+    "buildability_verdict": "blocked",
+    "blocker": "No discoverable public developer API documentation exists: fanbasis.com 301-redirects to commas.com (suggesting a rebrand or domain change), commas.com returns HTTP 403 to automated fetches, and docs.fanbasis.com redirects back to fanbasis.com/www.fanbasis.com rather than resolving to any docs content. Stating this explicitly rather than guessing at an API surface.",
+    "evidence_urls": [
+      "https://fanbasis.com",
+      "https://docs.fanbasis.com",
+      "https://commas.com/"
+    ],
+    "confidence": "high"
+  }
+]

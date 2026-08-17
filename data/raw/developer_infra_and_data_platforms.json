@@ -1,0 +1,201 @@
+[
+  {
+    "name": "GitHub",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Git hosting and collaboration platform for source code, issues, PRs, Actions CI/CD, and package registries.",
+    "auth_methods": ["OAuth2", "Token", "Other"],
+    "auth_methods_note": "Personal access tokens (fine-grained or classic) are the most common programmatic auth; OAuth Apps and GitHub Apps (JWT-based installation tokens) are the other two supported flows.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Anyone can create a free GitHub account and generate a PAT immediately with no approval step.",
+    "api_surface": "Both REST (v3, resource-oriented, versioned via header) and GraphQL (v4, point-based cost system) are first-class and extremely broad, covering repos, issues, PRs, Actions, packages, security alerts; rate limits are 60/hr unauthenticated, 5,000/hr authenticated PAT, 15,000/hr for Enterprise Cloud-owned Apps/OAuth apps, separately metered GraphQL points.",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "github/github-mcp-server — GitHub's official remote-hosted and local (Docker/binary) MCP server.",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api",
+      "https://github.com/github/github-mcp-server",
+      "https://docs.github.com/en/graphql/overview/resource-limitations"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Vercel",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Frontend cloud platform for deploying and hosting web apps (Next.js and others) with edge functions and analytics.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_methods_note": "Bearer Access Tokens (created in account settings) are primary for the REST API; the official MCP server uses OAuth2.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Free Hobby plan and account signup are fully self-serve, and access tokens are generated instantly from account settings.",
+    "api_surface": "REST API under api.vercel.com covering deployments, projects, domains, env vars, teams, analytics; no explicit public rate-limit numbers surfaced in docs (enforced per-endpoint, undocumented ceiling).",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "Official remote MCP server at mcp.vercel.com, in Public Beta, OAuth-secured, approved-client allowlist (Claude, Cursor, VS Code, etc.).",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://vercel.com/docs/agent-resources/vercel-mcp",
+      "https://vercel.com/docs/rest-api",
+      "https://vercel.com/changelog/vercels-mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Netlify",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Platform for building, deploying, and hosting static sites and serverless/edge functions.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_methods_note": "Personal access tokens (Bearer) are the primary method; OAuth provider tokens exist for app integrations.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Free account and PAT generation require no approval; a free tier exists for hosting and API use.",
+    "api_surface": "REST API (api.netlify.com) covering sites, deploys, forms, DNS, functions; documented rate limits of 500 req/min general, 3/min and 100/day for deploys, with contact-support path for higher limits.",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "netlify/netlify-mcp — Netlify's official MCP server (npm package @netlify/mcp), supports remote and local install.",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.netlify.com/api-and-cli-guides/api-guides/get-started-with-api/",
+      "https://github.com/netlify/netlify-mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Cloudflare",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Edge network/CDN, security, and developer platform (Workers, R2, KV, D1, DNS) for building and securing web apps.",
+    "auth_methods": ["API Key", "Token", "OAuth2"],
+    "auth_methods_note": "Scoped API Tokens are the recommended primary method; legacy account-wide Global API Key still supported; OAuth is used for the MCP server's user consent flow.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Free plan signup and API token creation are self-serve from the dashboard with no approval gate.",
+    "api_surface": "Broad REST API (api.cloudflare.com) spanning zones, DNS, Workers, R2, KV, D1, Access, Analytics (plus a separate GraphQL Analytics API); rate limiting exists but no single documented global number — varies by product/endpoint.",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "Cloudflare runs a catalog of official remote MCP servers (mcp.cloudflare.com plus per-product servers for Workers/R2/KV/D1/DNS) with OAuth login.",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developers.cloudflare.com/fundamentals/api/get-started/",
+      "https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/",
+      "https://blog.cloudflare.com/thirteen-new-mcp-servers-from-cloudflare/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Supabase",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Open-source Firebase alternative providing managed Postgres, auth, storage, and edge functions.",
+    "auth_methods": ["OAuth2", "Token", "JWT"],
+    "auth_methods_note": "Personal access tokens (legacy) and OAuth2 (Client Credentials, now default for the MCP server) both work for the Management API; JWTs are used for project-level Auth/Row Level Security, not platform management.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Free-tier projects and PAT/OAuth setup are self-serve with no approval; some MCP features (branching) require a paid plan.",
+    "api_surface": "REST Management API (broad — projects, orgs, database, functions, branches) plus per-project auto-generated REST/GraphQL/Realtime APIs over Postgres; rate limits are isolated per user/scope at roughly 120 req/min baseline with stricter limits on heavy endpoints.",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "supabase/mcp — official remote MCP server, listed as an official Claude connector, 32+ tools across DB, functions, branching, docs.",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://supabase.com/docs/guides/getting-started/mcp",
+      "https://supabase.com/docs/reference/api/introduction",
+      "https://supabase.com/blog/supabase-is-now-an-official-claude-connector"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Neo4j",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Native graph database platform (self-managed or Aura cloud) for connected/graph-structured data.",
+    "auth_methods": ["Basic Auth", "OAuth2", "Token"],
+    "auth_methods_note": "Direct database connections (Bolt/HTTP) use username/password Basic Auth; the Aura control-plane API uses OAuth2 client-credentials Bearer tokens; the official MCP server connects via NEO4J_USERNAME/PASSWORD env vars.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "AuraDB Free tier plus self-managed Docker/Desktop options let anyone start without sales approval; the Aura Console API for provisioning requires generating a client ID/secret from the console (also self-serve).",
+    "api_surface": "No public REST/GraphQL query API for the database itself (Cypher over Bolt/HTTP driver protocol); a separate Aura control-plane REST API (api.neo4j.io) handles instance lifecycle with OAuth2 bearer tokens (1-hour token expiry).",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "Two official/semi-official tracks: neo4j/mcp (Neo4j product-team-supported official server) and neo4j-contrib/mcp-neo4j (Neo4j Labs, community-maintained, not product-supported).",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://github.com/neo4j/mcp",
+      "https://github.com/neo4j-contrib/mcp-neo4j",
+      "https://neo4j.com/docs/aura/platform/api/authentication/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Snowflake",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Cloud data warehouse/platform for storage, SQL analytics, and AI (Cortex) workloads.",
+    "auth_methods": ["OAuth2", "JWT", "Other"],
+    "auth_methods_note": "Key-pair JWT (RS256, short-lived, no refresh token) or Snowflake/external OAuth2 Bearer tokens are required for the REST/SQL APIs; there is no simple static API key option.",
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "A self-serve 30-day/credit-based free trial exists (signup.snowflake.com) but there is no permanent free tier — continued use requires converting to a paid account.",
+    "api_surface": "SQL API and newer REST API v2 for object management, plus Snowflake-managed Cortex Analyst/Search/Agents endpoints; auth tokens expire hourly (JWT max 60 min) requiring re-issuance logic; no single documented global rate-limit number in the pages reviewed.",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "Snowflake-managed MCP server reached GA (Nov 2025) — natively hosted inside Snowflake, exposing Cortex Analyst/Search/Agents and SQL execution as MCP tools; there's also the earlier Snowflake-Labs/mcp OSS server.",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "No perpetual free tier (trial-only self-serve) and auth requires key-pair JWT or OAuth2 setup rather than a static API key, adding integration friction versus peers.",
+    "evidence_urls": [
+      "https://docs.snowflake.com/en/developer-guide/snowflake-rest-api/authentication",
+      "https://github.com/Snowflake-Labs/mcp",
+      "https://docs.snowflake.com/en/release-notes/2025/other/2025-11-04-cortex-agents-mcp"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "MongoDB Atlas",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Fully managed cloud database service for MongoDB, with clusters, search, and data services.",
+    "auth_methods": ["API Key", "OAuth2", "Basic Auth"],
+    "auth_methods_note": "Atlas Administration API supports OAuth2 Client-Credentials via Service Accounts (recommended) or legacy Public/Private API-key pairs authenticated with HTTP Digest.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "The M0 free-tier cluster and Atlas account signup require no credit card or sales approval.",
+    "api_surface": "Atlas Administration API (REST, v2) covers clusters, users, network access, backups, and org/project management; the database itself is queried via the MongoDB wire protocol/driver, not REST; rate limits/IP access-list controls exist but no single public numeric ceiling surfaced in docs reviewed.",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "mongodb-js/mongodb-mcp-server — official, GA, with both a self-hosted local server and a MongoDB-hosted \"Atlas Managed MCP Server\" (mcp.mongodb.com) using OAuth/service-account credentials.",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://www.mongodb.com/docs/atlas/api/api-authentication/",
+      "https://github.com/mongodb-js/mongodb-mcp-server",
+      "https://www.mongodb.com/docs/mcp-server/overview/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Datadog",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Observability and security platform for infrastructure monitoring, APM, logs, and incident response.",
+    "auth_methods": ["API Key", "OAuth2"],
+    "auth_methods_note": "Dual-key model — an API Key (DD-API-KEY) for writes plus an Application Key (DD-APPLICATION-KEY) for reads/full access; the official MCP server layers OAuth2 on top for most clients, with header-based key auth as a fallback.",
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Signup gives a 14-day free trial with self-serve key generation, but sustained use of most features requires converting to a paid plan.",
+    "api_surface": "Very broad REST API (docs.datadoghq.com/api) covering metrics, logs, APM traces, monitors, incidents, dashboards; keys are scopable but the docs reviewed did not surface one universal numeric rate limit (varies by endpoint/plan).",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "datadog-labs/mcp-server — official, GA remote MCP server (recommended connector for Claude/Claude Cowork) plus MCP Apps for in-product visualization.",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "No permanent free tier (14-day trial only) and dual API+Application key/OAuth setup adds friction versus a single static key.",
+    "evidence_urls": [
+      "https://docs.datadoghq.com/api/latest/authentication/",
+      "https://docs.datadoghq.com/mcp_server/setup/",
+      "https://www.datadoghq.com/blog/datadog-remote-mcp-server/"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Sentry",
+    "category": "Developer, Infra and Data platforms",
+    "one_liner": "Application error tracking, performance monitoring, and issue triage platform for software teams.",
+    "auth_methods": ["Token", "OAuth2"],
+    "auth_methods_note": "Bearer Auth Tokens (User/Personal, Internal Integration, or Organization tokens with scoped permissions) are primary for the REST API; the official MCP server defaults to OAuth2 for the hosted remote endpoint.",
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Sentry has a free Developer tier and self-serve signup with token/OAuth app creation requiring no approval.",
+    "api_surface": "REST API (sentry.io/api/0) covering organizations, issues, events, projects, releases; scoped by token permissions; no single global numeric rate limit surfaced in the docs reviewed (enforced per-endpoint/org plan).",
+    "mcp_status": "official_mcp",
+    "mcp_status_note": "getsentry/sentry-mcp — official, hosted remote server at mcp.sentry.dev (OAuth) plus a stdio/self-hosted variant using User Auth Tokens.",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.sentry.io/api/auth/",
+      "https://github.com/getsentry/sentry-mcp",
+      "https://docs.sentry.io/account/auth-tokens/"
+    ],
+    "confidence": "high"
+  }
+]

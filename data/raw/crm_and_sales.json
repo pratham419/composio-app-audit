@@ -1,0 +1,182 @@
+[
+  {
+    "name": "Salesforce",
+    "category": "CRM and Sales",
+    "one_liner": "Enterprise CRM platform for managing sales, service, and marketing data with an extensive customization and integration layer (Apex, Flows, APIs).",
+    "auth_methods": ["OAuth2 (primary — Authorization Code, Client Credentials, JWT Bearer flows)", "JWT", "Other (legacy SOAP/SessionId, discouraged)"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Free Developer Edition org signup is instant and self-serve, and OAuth credentials come from a self-serve 'External Client App' (the current replacement for the classic Connected App flow, which Salesforce disabled from default UI/API creation as of Spring '26).",
+    "api_surface": "REST API (SObject CRUD, SOQL query/search, Composite/Graph, metadata), plus SOAP, Bulk API 2.0, and Connect REST API — broad and mature. Free Developer Edition orgs get a flat 15,000 API calls/rolling 24h shared across REST/SOAP/Bulk/Connect, Bulk API up to 15,000 batches/24h, and a 5-concurrent-long-running-request cap.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_with_workaround",
+    "blocker": "Classic 'Connected App' creation is disabled by default as of Spring '26 (a Support ticket is needed to re-enable it); developers must know to use the newer self-serve 'External Client App' path instead, since most existing tutorials/docs still reference the now-restricted Connected App flow.",
+    "evidence_urls": [
+      "https://developer.salesforce.com/docs/platform/connect-rest-api/guide/quickstart_dev_org",
+      "https://developer.salesforce.com/docs/atlas.en-us.api_rest.meta/api_rest/intro_oauth_and_connected_apps.htm",
+      "https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/hosted-mcp-servers-overview.html"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "HubSpot",
+    "category": "CRM and Sales",
+    "one_liner": "Cloud CRM and marketing/sales/service platform with a broad REST API surface for managing contacts, deals, and marketing workflows.",
+    "auth_methods": ["Token (primary — static Private App access token)", "OAuth2 (required for public/marketplace apps)"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "A free HubSpot developer account plus a free 90-day developer test portal lets a developer create a Private App and get a working access token immediately, no sales contact or paid plan required.",
+    "api_surface": "Primarily REST (CRM API v3 current, some legacy v1/v2 still in use), plus a limited beta GraphQL API for CRM reads. Tiered documented rate limits: 100 req/10s and 250,000/day on Free/Starter, up to 190 req/10s and 625,000-1,000,000/day on Professional/Enterprise (paid add-on can raise further); public OAuth apps capped at 110 req/10s per installing account.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developers.hubspot.com/docs/api/private-apps",
+      "https://developers.hubspot.com/docs/api/usage-details",
+      "https://developers.hubspot.com/docs/api/oauth-quickstart-guide"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Pipedrive",
+    "category": "CRM and Sales",
+    "one_liner": "Pipedrive is a sales-pipeline-focused CRM for managing deals, contacts, and sales activities.",
+    "auth_methods": ["API Key (primary — personal token from account settings)", "OAuth2 (for Marketplace apps, higher burst limits)"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "A 14-day no-credit-card trial with full API access is open to anyone, and Pipedrive also offers an indefinite free developer sandbox account for building/testing integrations.",
+    "api_surface": "REST (JSON) API, v1 and v2, across 50+ resources (Deals, Persons, Organizations, Products, Activities, Pipelines, Leads, Webhooks, etc.), with official SDKs and a Postman collection. Rate limiting is token-based: daily budget = 30,000 base tokens x plan multiplier x seats, plus a 2s burst window (OAuth apps get ~4x the burst limit of API-key auth); Search API capped at 10 req/2s on all plans.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://pipedrive.readme.io/docs/core-api-concepts-rate-limiting",
+      "https://developers.pipedrive.com/docs/api/v1/",
+      "https://www.pipedrive.com/en/features/mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Attio",
+    "category": "CRM and Sales",
+    "one_liner": "Attio is a flexible, data-model-driven CRM built around customizable objects, lists, and workflow automation.",
+    "auth_methods": ["API Key (self-serve, single-workspace, Bearer token)", "OAuth2 (recommended for multi-workspace distributed apps)"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Attio's uncapped free plan (up to 3 seats) explicitly includes API and App Store access with no approval gate, so a developer can generate an API key today at no cost.",
+    "api_surface": "REST (JSON over HTTPS) covering records/entries, lists, objects, notes, tasks, comments, webhooks, and workspace/member data. Documented limits: 100 req/s reads, 25 req/s writes API-wide, plus complexity-based limits on list/entry queries and 300 searches/min, returning 429 on excess.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.attio.com/rest-api/overview",
+      "https://docs.attio.com/rest-api/guides/authentication",
+      "https://docs.attio.com/mcp/overview"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Twenty",
+    "category": "CRM and Sales",
+    "one_liner": "Open-source CRM (self-hostable or cloud SaaS) with a schema-driven REST/GraphQL API for records and workspace metadata.",
+    "auth_methods": ["API Key (self-serve, generated in-app)", "OAuth2"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "API keys are generated self-serve in-app (Settings > API & Webhooks) on both the free self-hosted deployment and the cloud SaaS's 30-day free trial, with no approval step.",
+    "api_surface": "REST and GraphQL over two APIs — a Core API for CRUD on People/Companies/Opportunities/Notes/Tasks/custom objects, and a Metadata API for creating/modifying objects and fields; custom objects auto-get matching endpoints. Documented rate limit: 100 requests/min, 60 records/batch, same on cloud (api.twenty.com) and self-hosted.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://docs.twenty.com/developers/introduction",
+      "https://docs.twenty.com/developers/extend/api",
+      "https://github.com/jezweb/twenty-mcp"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Podio",
+    "category": "CRM and Sales",
+    "one_liner": "Progress-owned (formerly Citrix) customizable work-management/CRM platform with a general-purpose REST API over user-defined \"apps\" and items.",
+    "auth_methods": ["OAuth2 (server-side, client-side, username/password, and app-authentication flows)", "Other (Client ID/Secret self-registered in account settings)"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Podio retains a free plan (up to 5 users) and developers.podio.com documents self-service signup for a Client ID/Secret via account settings; rate limits are shared by free and paid accounts, with increases available on request.",
+    "api_surface": "REST API over Podio's data model (apps, items, tasks, files, organizations); access tokens last 8h, refresh tokens 28 days; sensible per-key rate limits enforced (higher limits by contacting support).",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developers.podio.com/api-key",
+      "https://developers.podio.com/authentication",
+      "https://www.progress.com/podio/documentation/using-podio/general-features/podio-mcp-server.html"
+    ],
+    "confidence": "medium"
+  },
+  {
+    "name": "Zoho CRM",
+    "category": "CRM and Sales",
+    "one_liner": "Cloud CRM platform for managing leads, contacts, deals, and sales pipelines with a full REST API for automation and integration.",
+    "auth_methods": ["OAuth2 (only method — 'Self Client' for server-to-server, or 'Server-based Application' for full auth-code flow)"],
+    "self_serve": "free_self_serve",
+    "self_serve_notes": "Any Zoho CRM account, including the permanent free edition (up to 3 users), gets API access (5,000 credits/day), and a developer can self-register an OAuth client at api-console.zoho.com without contacting sales.",
+    "api_surface": "REST-only (V8): CRUD on all module records, metadata/fields/layouts, COQL query API, composite requests (up to 5 calls combined), async Bulk Read/Write APIs, notifications/webhooks. Credit-based rate limiting (1 credit/standard call, more for heavy ops), daily allowances 5,000 (Free) up to unlimited (Ultimate/CRM Plus), plus 5-25 concurrent-call caps.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html",
+      "https://www.zoho.com/crm/developer/docs/api/v8/oauth-overview.html",
+      "https://www.zoho.com/mcp/"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Close",
+    "category": "CRM and Sales",
+    "one_liner": "Sales-focused CRM with built-in calling, email, and SMS, aimed at inside-sales teams running high-volume outbound pipelines.",
+    "auth_methods": ["API Key (primary — HTTP Basic Auth, self-serve from Settings > Developer)", "OAuth2 (recommended specifically for the MCP server)"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Close offers a 14-day free trial with full feature access and no credit card required, and API keys can be created directly from account settings during that trial with no sales/admin gate.",
+    "api_surface": "REST API (plus an official MCP server) covering leads, contacts, opportunities, activities/calls/emails/SMS, sequences, and bulk actions. Rate limiting is per-API-key and per-organization (org-wide ~3x a single key's limit, e.g. 20 RPS/key vs 60 RPS/org for a given endpoint group), with documented 429s and rate-limit headers.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.close.com/api/overview/api-key-authentication",
+      "https://developer.close.com/api/overview/rate-limits",
+      "https://help.close.com/docs/mcp-server"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "Copper",
+    "category": "CRM and Sales",
+    "one_liner": "Copper is a CRM built for Google Workspace users that tracks leads, contacts, companies, and sales opportunities.",
+    "auth_methods": ["API Key (self-serve, System settings > API Keys)", "OAuth2"],
+    "self_serve": "trial_self_serve",
+    "self_serve_notes": "Anyone can sign up for Copper's 14-day free trial (no credit card, Google Workspace/Gmail login) and then generate an API key themselves from System settings > API Keys.",
+    "api_surface": "REST API (JSON) covering Leads, People, Companies, Opportunities, Projects/Tasks/Activities, Custom Fields, File Upload, Webhooks, Related Items, and Tags, with Postman collections provided. Documented rate limit is 180 requests/minute (some third-party sources report up to 600/min on newer plans), bulk endpoints capped at 3 req/s, returning 429 when exceeded.",
+    "mcp_status": "community_mcp",
+    "buildability_verdict": "ready_today",
+    "blocker": null,
+    "evidence_urls": [
+      "https://developer.copper.com/introduction/authentication.html",
+      "https://developer.copper.com/introduction/requests.html",
+      "https://www.copper.com/signup"
+    ],
+    "confidence": "high"
+  },
+  {
+    "name": "DealCloud",
+    "category": "CRM and Sales",
+    "one_liner": "DealCloud (Intapp DealCloud) is an enterprise deal/relationship-management CRM platform built for private equity, investment banking, and other financial-services firms.",
+    "auth_methods": ["OAuth2 (client-credentials-style: POST client_id + apiKey to token endpoint for a short-lived Bearer token)", "API Key (issued per-user by an admin)"],
+    "self_serve": "admin_approval_required",
+    "self_serve_notes": "There is no public signup or free/trial tier; credentials can only be issued by an existing DealCloud account's system admin for a provisioned user whose group has the 'API' capability enabled, consistent with its enterprise-sales-only pricing (reportedly ~$85K-$1.4M/yr).",
+    "api_surface": "REST API covering schema/entry-type management, CRUD data operations, file handling, user/group management, and a Publications real-time event-streaming feature, plus official Python and C# SDKs; a rate-limits page is referenced but specific numeric limits weren't surfaced.",
+    "mcp_status": "official_mcp",
+    "buildability_verdict": "blocked",
+    "blocker": "No self-serve developer path exists at all — API access requires being an existing paying DealCloud customer with a system admin who manually enables the 'API' capability and issues credentials per user; there is no public trial, freemium tier, or open signup, and the official MCP server (client preview since July 2026) additionally requires a 'DealCloud with Celeste' license and is read-only.",
+    "evidence_urls": [
+      "https://api.docs.dealcloud.com/docs/apikeys",
+      "https://api.docs.dealcloud.com/docs/publications/getting_started",
+      "https://api.docs.dealcloud.com/mcp"
+    ],
+    "confidence": "high"
+  }
+]
